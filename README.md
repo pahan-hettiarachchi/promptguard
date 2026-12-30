@@ -2,7 +2,7 @@
 
 **LLM prompt injection and data leakage firewall**
 
-[![CI](https://github.com/pahan-hettiarachchi/promptguard/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/promptguard/actions/workflows/ci.yml)
+[![CI](https://github.com/pahan-hettiarachchi/promptguard/actions/workflows/ci.yml/badge.svg)](https://github.com/pahan-hettiarachchi/promptguard/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
 [![OWASP](https://img.shields.io/badge/OWASP%20LLM-Top%2010-orange)](https://genai.owasp.org/llm-top-10/)
@@ -15,7 +15,7 @@ prompts for injection attempts and redacts secrets and personal data from replie
 
 ## How it works
 
-```
+```text
 user -> /v1/scan/input  -> allow | flag | block -> your LLM
 user <- /v1/scan/output <- allow | redact | block <- your LLM
 ```
@@ -26,13 +26,21 @@ user <- /v1/scan/output <- allow | redact | block <- your LLM
 - **Canary tokens:** blocks replies that contain a marker from your system prompt
 - **API safety:** API key that fails closed, size limits, no prompt text in logs
 
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Blocked prompt](screenshots/blocked.png) | ![Redacted output](screenshots/redacted.png) |
+| ![Screenshot 1](screenshots/Screenshot%202026-12-30%20185346.png) | ![Screenshot 2](screenshots/Screenshot%202026-12-30%20185414.png) |
+| ![Screenshot 3](screenshots/Screenshot%202026-12-30%20190201.png) | |
+
 ## Quick start
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-export PROMPTGUARD_API_KEY=change-me   # PowerShell: $env:PROMPTGUARD_API_KEY="change-me"
+export PROMPTGUARD_API_KEY=change-me   # PowerShell: \$env:PROMPTGUARD_API_KEY="change-me"
 uvicorn promptguard.api:app --port 8000
 ```
 
