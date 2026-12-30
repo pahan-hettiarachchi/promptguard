@@ -30,9 +30,10 @@ user <- /v1/scan/output <- allow | redact | block <- your LLM
 
 | | |
 | --- | --- |
-| ![Blocked prompt](screenshots/blocked.png) | ![Redacted output](screenshots/redacted.png) |
+ ![Redacted output](screenshots/redacted.png) |
 | ![Screenshot 1](screenshots/Screenshot%202026-12-30%20185346.png) | ![Screenshot 2](screenshots/Screenshot%202026-12-30%20185414.png) |
-| ![Screenshot 3](screenshots/Screenshot%202026-12-30%20190201.png) | |
+| ![Screenshot 3](screenshots/Screenshot%202026-12-30%20190201.png) || ![Blocked prompt](screenshots/blocked.png) |
+| ![Redacted output](screenshots/redacted.png) |
 
 ## Quick start
 
